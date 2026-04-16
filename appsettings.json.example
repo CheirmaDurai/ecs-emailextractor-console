@@ -1,0 +1,15 @@
+{
+    "EmailAddress": "EMAIL_ADDRESS",
+    "ImapHost": "imap.gmail.com",
+    "ImapPort": 993,
+    "AuthenticationMode": "APP_PASSWORD",
+    "ClientId": "<YOUR_OAUTH_CLIENT_ID>",
+    "ClientSecret": "<YOUR_OAUTH_CLIENT_SECRET>",
+    "RefreshToken": "<YOUR_REFRESH_TOKEN>",
+    "AppPassword": "<YOUR_APP_PASSWORD>",
+    "SourceFolder": "<YOUR_SOURCE_FOLDER>",
+    "DestinationFolder": "<YOUR_DESTINATION_FOLDER>",
+    "FailedFolder": "<YOUR_FAILED_FOLDER>",
+    "PollIntervalMinutes": 2,
+    "MaxEmails": 2
+}
