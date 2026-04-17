@@ -8,7 +8,7 @@ using MimeKit;
 
 internal static class Program
 {
-    private static readonly JsonSerializerOptions JsonOptions = new()
+    private static readonly JsonSerializerOptions _jsonOptions = new()
     {
         PropertyNameCaseInsensitive = true,
         WriteIndented = true,
@@ -87,7 +87,7 @@ internal static class Program
         }
 
         var json = await File.ReadAllTextAsync(configPath);
-        var config = JsonSerializer.Deserialize<EmailExtractorConfig>(json, JsonOptions);
+        var config = JsonSerializer.Deserialize<EmailExtractorConfig>(json, _jsonOptions);
         return config ?? throw new InvalidOperationException("Failed to deserialize configuration.");
     }
 
@@ -153,6 +153,8 @@ internal static class Program
 
     private static async Task AuthenticateImapAsync(ImapClient client, EmailExtractorConfig config)
     {
+        /*
+        // Not tested the OAuth2 flow yet.
         if (config.AuthenticationMode?.Equals("OAuth2", StringComparison.OrdinalIgnoreCase) == true)
         {
             try
@@ -174,13 +176,13 @@ internal static class Program
 
                 throw;
             }
-        }
+        }*/
 
         client.Authenticate(config.EmailAddress, config.AppPassword);
         Console.WriteLine("Authenticated with App Password.");
     }
 
-    private static async Task<OAuth2TokenResponse> GetOAuth2AccessTokenAsync(EmailExtractorConfig config)
+    /*private static async Task<OAuth2TokenResponse> GetOAuth2AccessTokenAsync(EmailExtractorConfig config)
     {
         using var httpClient = new HttpClient();
         var parameters = new Dictionary<string, string>
@@ -204,14 +206,14 @@ internal static class Program
             throw new InvalidOperationException($"OAuth2 token endpoint returned {(int)response.StatusCode}: {body}");
         }
 
-        var token = JsonSerializer.Deserialize<OAuth2TokenResponse>(body, JsonOptions);
+        var token = JsonSerializer.Deserialize<OAuth2TokenResponse>(body, _jsonOptions);
         if (token == null || string.IsNullOrWhiteSpace(token.AccessToken))
         {
             throw new InvalidOperationException("Failed to obtain a valid OAuth2 access token.");
         }
 
         return token;
-    }
+    }*/
 
     private static async Task<IMailFolder> GetOrCreateFolderAsync(ImapClient client, string folderName)
     {
@@ -359,10 +361,10 @@ internal sealed class EmailExtractorConfig
     }
 }
 
-internal sealed class OAuth2TokenResponse
+/*internal sealed class OAuth2TokenResponse
 {
     public string AccessToken { get; init; } = string.Empty;
     public string TokenType { get; init; } = string.Empty;
     public int ExpiresIn { get; init; }
     public string RefreshToken { get; init; } = string.Empty;
-}
+}*/
