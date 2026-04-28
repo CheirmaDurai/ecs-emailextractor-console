@@ -1,19 +1,35 @@
 using MimeKit;
+using System.Text.Json;
+using System.Text.Encodings.Web;
 
 namespace EmailExtractor
 {
     class EmailParser
     {
+        public static Email ExtractEmailData(MimeMessage message)
+        {
+            var email = new Email();
+            email.From = FormatMailboxList(message.From);
+            email.To = FormatMailboxList(message.To);
+            email.Cc = FormatMailboxList(message.Cc);
+            email.Subject = message.Subject ?? string.Empty;
+            email.EmailBody = GetBodyText(message) ?? string.Empty;
+            email.ReceivedAt = message.Date.DateTime;
+
+            return email;
+        }
+
         public static void EmailDataHandler(MimeMessage message)
         {
+            var email = ExtractEmailData(message);
+            var options = new JsonSerializerOptions
+            {
+                WriteIndented = true,
+                Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
+            };
+            string emailJson = JsonSerializer.Serialize(email, options);
             Console.WriteLine("------------------------------------------------------------");
-            Console.WriteLine($"From: {FormatMailboxList(message.From)}");
-            Console.WriteLine($"To: {FormatMailboxList(message.To)}");
-            Console.WriteLine($"CC: {FormatMailboxList(message.Cc)}");
-            Console.WriteLine($"Subject: {message.Subject}");
-            Console.WriteLine($"Date Received: {message.Date}");
-            Console.WriteLine("Body:");
-            Console.WriteLine(GetBodyText(message));
+            Console.WriteLine(emailJson);
             Console.WriteLine("------------------------------------------------------------\n");
         }
 
