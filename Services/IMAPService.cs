@@ -77,7 +77,7 @@ namespace EmailExtractor
                     try
                     {
                         var message = await sourceFolder.GetMessageAsync(uid);
-                        EmailParser.EmailDataHandler(message);
+                        EmailParser.EmailDataHandlerAsync(message);
                         await sourceFolder.MoveToAsync(uid, destinationFolder);
                         Console.WriteLine($"Moved message '{message.Subject}' to '{config.DestinationFolder}'.\n");
                     }

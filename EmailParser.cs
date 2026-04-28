@@ -19,18 +19,25 @@ namespace EmailExtractor
             return email;
         }
 
-        public static void EmailDataHandler(MimeMessage message)
+        private static string ConvertToJson(Email email)
         {
-            var email = ExtractEmailData(message);
             var options = new JsonSerializerOptions
             {
                 WriteIndented = true,
                 Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
             };
-            string emailJson = JsonSerializer.Serialize(email, options);
-            Console.WriteLine("------------------------------------------------------------");
-            Console.WriteLine(emailJson);
-            Console.WriteLine("------------------------------------------------------------\n");
+
+            return JsonSerializer.Serialize(email, options);
+        }
+
+        public static async void EmailDataHandlerAsync(MimeMessage message)
+        {
+            var email = ExtractEmailData(message);
+            var emailJSON = ConvertToJson(email);
+            var response = await WebService.PostEmailRequestAsync(emailJSON);
+            Console.WriteLine("API Response:");
+            Console.WriteLine(response);
+            Console.WriteLine(new string('=', 60));
         }
 
         private static string FormatMailboxList(InternetAddressList addresses)
