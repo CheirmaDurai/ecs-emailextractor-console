@@ -9,9 +9,9 @@ namespace EmailExtractor
         public static Email ExtractEmailData(MimeMessage message)
         {
             var email = new Email();
-            email.From = FormatMailboxList(message.From);
-            email.To = FormatMailboxList(message.To);
-            email.Cc = FormatMailboxList(message.Cc);
+            email.Sender = FormatMailboxList(message.From);
+            email.ToRecipient = FormatMailboxList(message.To);
+            email.CcRecipient = FormatMailboxList(message.Cc);
             email.Subject = message.Subject ?? string.Empty;
             email.EmailBody = GetBodyText(message) ?? string.Empty;
             email.ReceivedAt = message.Date.DateTime;
@@ -30,7 +30,7 @@ namespace EmailExtractor
             return JsonSerializer.Serialize(email, options);
         }
 
-        public static async void EmailDataHandlerAsync(MimeMessage message)
+        public static async Task<string> EmailDataHandlerAsync(MimeMessage message)
         {
             var email = ExtractEmailData(message);
             var emailJSON = ConvertToJson(email);
@@ -38,6 +38,7 @@ namespace EmailExtractor
             Console.WriteLine("API Response:");
             Console.WriteLine(response);
             Console.WriteLine(new string('=', 60));
+            return string.Empty;
         }
 
         private static string FormatMailboxList(InternetAddressList addresses)

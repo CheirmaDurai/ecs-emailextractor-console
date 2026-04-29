@@ -26,7 +26,7 @@ namespace EmailExtractor
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error obtaining access token: {ex.Message}");
+                Console.WriteLine($"Exception occurred while sending email content to API: {ex.Message}");
                 throw;
             }
         }
